@@ -60,7 +60,8 @@ lib/
 ├── features/          # Feature modules
 │   ├── common/
 │   ├── authentication/
-│   ├── home/
+│   ├── hero_list/
+│   ├── main/
 │   ├── onboarding/
 │   ├── profile/
 │   ├── premium/
@@ -69,43 +70,55 @@ lib/
 └── utils/             # Utility functions
 ```
 
-## 🚀 Getting Started
+## 🚀 Hướng dẫn mở và chạy dự án
 
-1. Clone this repository
-   ```bash
-   git clone https://github.com/namanh11611/flutter_mvvm_riverpod.git
-   ```
+Nếu chỉ muốn xem giao diện, anh chị có thể xem [ảnh chụp màn hình](#giao-dien) mà không cần cài Flutter.
 
-2. Install dependencies
-   ```bash
-   flutter pub get
-   ```
+### 1. Tải và mở mã nguồn
 
-3. Generate localization files
-   ```bash
-   dart run easy_localization:generate -f keys -o locale_keys.g.dart --source-dir assets/translations
-   ```
+Để chạy ứng dụng, chuẩn bị Flutter từ 3.47.0 với Dart từ 3.13.0 đến dưới 4.0 theo [pubspec.lock](pubspec.lock). Dùng Android Studio để tạo máy ảo Android hoặc kết nối điện thoại đã bật gỡ lỗi USB. Để chạy iOS, cần macOS và Xcode.
 
-4. Generate code
-   ```bash
-   dart run build_runner build --delete-conflicting-outputs
-   ```
+**Dùng Git:** Mở Terminal hoặc PowerShell và chạy:
 
-5. Change the app information
-   - To change the app package name, run the following command:
-   ```bash
-   dart run change_app_package_name:main com.new.package.name
-   ```
-   - To change the Android app name, open the `android/app/src/main/AndroidManifest.xml` file, change the `android:label="New App Name"`
-   - To change the iOS app name, open the `ios/Runner/Info.plist` file, change the `CFBundleDisplayName` to `New App Name`
-   - To change the iOS bundle name, open the `ios/Runner/Info.plist` file, change the `CFBundleName` to `new_bundle_name`
+```sh
+git clone https://github.com/Hinhsonhen/flutter_mvvm_riverpod.git
+cd flutter_mvvm_riverpod
+```
 
-6. Run the app
-   ```bash
-   flutter run
-   ```
+**Không dùng Git:** [Tải bản ZIP](https://github.com/Hinhsonhen/flutter_mvvm_riverpod/archive/refs/heads/main.zip), giải nén rồi mở thư mục chứa trực tiếp `pubspec.yaml`.
 
-## 📱 Screenshots
+Trong VS Code, chọn **File → Open Folder**. Trong Android Studio, chọn **File → Open**. Chọn thư mục chứa `pubspec.yaml`, không chọn riêng `android` hoặc `lib`. Mở terminal trong IDE và chạy:
+
+```sh
+flutter doctor
+flutter pub get
+```
+
+### 2. Cấu hình Supabase
+
+Ứng dụng khởi tạo Supabase ngay khi mở. Trong tệp `.env` ở thư mục gốc, điền URL dự án vào `SUPABASE_URL` và khóa công khai dành cho ứng dụng vào `SUPABASE_ANON_KEY`. Giữ nguyên các dòng Google và RevenueCat nếu chưa dùng.
+
+> Git đang theo dõi tệp `.env`. Không đẩy cấu hình cá nhân lên kho công khai và không dùng khóa `service_role` trong ứng dụng.
+
+### 3. Tạo mã và chạy ứng dụng
+
+```sh
+dart run easy_localization:generate -f keys -o locale_keys.g.dart --source-dir assets/translations
+dart run build_runner build --delete-conflicting-outputs
+flutter devices
+flutter run
+```
+
+Nếu có nhiều thiết bị, dùng `flutter run -d <device_id>` với ID từ `flutter devices`. Sau khi sửa `.env`, chạy lại lệnh `build_runner` rồi khởi động lại ứng dụng.
+
+### Đổi tên ứng dụng (không bắt buộc)
+
+- **Mã định danh:** Thay `com.example.myapp` bằng mã của bạn trong lệnh `dart run change_app_package_name:main com.example.myapp`.
+- **Android:** Sửa `android:label` trong [AndroidManifest.xml](android/app/src/main/AndroidManifest.xml).
+- **iOS:** Sửa `CFBundleDisplayName` và `CFBundleName` trong [Info.plist](ios/Runner/Info.plist).
+
+<a id="giao-dien"></a>
+## 📱 Giao diện
 
 | Light Hero                                | Light Profile                                   | Dark Hero                               | Dark Profile                                  |
 |-------------------------------------------|-------------------------------------------------|-----------------------------------------|-----------------------------------------------|
@@ -118,7 +131,3 @@ Contributions, issues, and feature requests are welcome!
 ## 📝 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## ⭐ Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=namanh11611/flutter_mvvm_riverpod&type=date&legend=top-left)](https://www.star-history.com/#namanh11611/flutter_mvvm_riverpod&type=date&legend=top-left)
